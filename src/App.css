@@ -1,0 +1,1514 @@
+
+/* ==========================================
+   ARCHITECTURE OF A SMILE
+   Art Direction: Editorial / Cinematic / Dental
+========================================== */
+
+/* 01 — DESIGN TOKENS */
+
+:root {
+  --color-ivory: #f0ede5;
+  --color-ivory-light: #f6f3ec;
+  --color-charcoal: #11120f;
+  --color-charcoal-soft: #191a16;
+  --color-text-dark: #292820;
+  --color-text-light: #eeeae1;
+  --color-muted: #999487;
+  --color-gold: #aa9878;
+  --color-line-dark: rgba(42, 40, 32, 0.18);
+  --color-line-light: rgba(255, 255, 255, 0.15);
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --page-padding: 8%;
+  --section-padding: 12%;
+}
+
+/* 02 — GLOBAL */
+
+#root {
+  width: 100%;
+  overflow: clip;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-charcoal);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: #c5b99f;
+  color: #171812;
+}
+
+/* 03 — NAVIGATION */
+
+.site-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+
+  width: 100%;
+  height: 76px;
+  padding: 0 var(--page-padding);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  color: var(--color-text-dark);
+  border-bottom: 1px solid var(--color-line-dark);
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  transition: opacity 0.3s ease;
+}
+
+.brand:hover {
+  opacity: 0.55;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  position: relative;
+  color: #777267;
+  font-size: 9px;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  position: absolute;
+  content: '';
+  width: 100%;
+  height: 1px;
+  left: 0;
+  bottom: -7px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-text-dark);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* 04 — HERO */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 850px;
+  height: 100vh;
+  max-height: 1100px;
+
+  padding: 130px var(--page-padding) 100px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+
+  overflow: hidden;
+
+  color: var(--color-text-dark);
+
+  background:
+    radial-gradient(
+      circle at 75% 45%,
+      rgba(196, 181, 151, 0.34),
+      transparent 34%
+    ),
+    linear-gradient(
+      120deg,
+      #f3f0e8 0%,
+      #e9e4d8 100%
+    );
+}
+
+/* Architectural background grid */
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  content: '';
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(36, 36, 31, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 36, 31, 0.035) 1px, transparent 1px);
+
+  background-size: 80px 80px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 40%,
+    black
+  );
+}
+
+/* Giant background number */
+
+.hero::after {
+  position: absolute;
+  z-index: 0;
+
+  top: 50%;
+  right: 7%;
+
+  content: '01';
+
+  transform: translateY(-55%);
+
+  color: rgba(120, 108, 84, 0.065);
+  font-family: var(--font-serif);
+  font-size: clamp(280px, 38vw, 570px);
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+/* Hero text */
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 100%;
+  max-width: 570px;
+
+  padding: 0;
+  margin-top: -20px;
+}
+
+.eyebrow {
+  color: var(--color-gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  line-height: 1.6;
+}
+
+.hero .eyebrow {
+  margin-bottom: 34px;
+  color: #8d8069;
+}
+
+.hero-title {
+  margin: 0;
+
+  color: #26251f;
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 5.4vw, 82px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -3px;
+}
+
+.hero-title .title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-title .title-line-second {
+  margin-top: 5px;
+  padding-left: 36px;
+}
+
+.hero-title em {
+  color: #9c8969;
+  font-weight: 500;
+}
+
+.hero .subtitle {
+  max-width: 370px;
+  margin-top: 38px;
+
+  color: #5f5b50;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: 0.3px;
+}
+
+.hero .hint {
+  margin-top: 24px;
+
+  color: #969082;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* Explore link */
+
+.explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+
+  margin-top: 42px;
+  padding-bottom: 13px;
+
+  color: #343229;
+  border-bottom: 1px solid #a6977b;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  transition:
+    gap 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.explore-link:hover {
+  gap: 34px;
+  color: #9c8969;
+  border-color: #9c8969;
+}
+
+.explore-link span {
+  transition: transform 0.35s ease;
+}
+
+.explore-link:hover span {
+  transform: translateY(4px);
+}
+
+/* Small editorial label under hero copy */
+
+.hero-copy::after {
+  display: block;
+  margin-top: 65px;
+
+  content: 'A STUDY OF FORM & FUNCTION';
+
+  color: #a49b89;
+  font-size: 8px;
+  letter-spacing: 3px;
+}
+
+/* 05 — 3D TOOTH VIEWER */
+
+.tooth-viewer {
+  position: relative;
+  z-index: 2;
+
+  grid-column: 2;
+  grid-row: 1;
+
+  width: 112%;
+  height: min(78vh, 780px);
+  min-height: 480px;
+
+  margin-left: -5%;
+
+  transform-origin: center center;
+}
+
+.tooth-viewer canvas {
+  position: relative;
+  z-index: 2;
+
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  cursor: grab;
+  outline: none;
+}
+
+.tooth-viewer canvas:active {
+  cursor: grabbing;
+}
+
+/* Soft stage lighting */
+
+.stage-glow {
+  position: absolute;
+  z-index: 0;
+
+  top: 15%;
+  left: 12%;
+
+  width: 76%;
+  height: 72%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(190, 175, 144, 0.42),
+    rgba(214, 204, 183, 0.15) 48%,
+    transparent 72%
+  );
+
+  filter: blur(55px);
+  pointer-events: none;
+}
+
+/* Model caption */
+
+.model-caption {
+  position: absolute;
+  z-index: 4;
+
+  right: 5%;
+  bottom: 10%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #827b6d;
+  font-size: 8px;
+  letter-spacing: 2px;
+
+  pointer-events: none;
+}
+
+.caption-line {
+  width: 38px;
+  height: 1px;
+  background: #a99d84;
+}
+
+.model-index {
+  position: absolute;
+  z-index: 4;
+
+  top: 12%;
+  right: 7%;
+
+  color: #8e8067;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-style: italic;
+
+  pointer-events: none;
+}
+
+.model-index span {
+  color: #aaa293;
+  font-family: var(--font-sans);
+  font-size: 9px;
+}
+
+/* 06 — SCROLL INDICATOR */
+
+.scroll-indicator {
+  position: absolute;
+  z-index: 5;
+
+  left: var(--page-padding);
+  bottom: 90px;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  color: #8d8678;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.scroll-circle {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(50, 48, 40, 0.28);
+  border-radius: 50%;
+
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+.scroll-circle span {
+  display: block;
+  font-size: 14px;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Hero bottom information */
+
+.hero-footer {
+  position: absolute;
+  z-index: 5;
+
+  right: var(--page-padding);
+  bottom: 27px;
+  left: var(--page-padding);
+
+  display: flex;
+  justify-content: space-between;
+
+  padding-top: 16px;
+
+  color: #8e887b;
+  border-top: 1px solid rgba(50, 48, 40, 0.2);
+
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* 07 — INTRODUCTION */
+
+.intro-section {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 700px;
+  padding: 180px var(--section-padding);
+
+  overflow: hidden;
+
+  background: #11120f;
+}
+
+.intro-section::before {
+  position: absolute;
+  z-index: -1;
+
+  top: 50%;
+  right: 7%;
+
+  content: '02';
+
+  transform: translateY(-50%);
+
+  color: rgba(255, 255, 255, 0.025);
+  font-family: var(--font-serif);
+  font-size: clamp(220px, 32vw, 440px);
+
+  pointer-events: none;
+}
+
+.intro-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.intro-section h2 {
+  margin: 55px 0;
+
+  color: #eeeae1;
+  font-family: var(--font-sans);
+  font-size: clamp(48px, 8vw, 108px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -4px;
+}
+
+.intro-section h2 span {
+  color: #c5bca8;
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.intro-text {
+  max-width: 420px;
+  margin-left: 45%;
+
+  color: #aaa79e;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+/* 08 — CHAPTER INDEX */
+
+.chapter-index-section {
+  position: relative;
+  padding: 140px var(--section-padding);
+  background: #080909;
+}
+
+.index-heading {
+  margin-bottom: 75px;
+}
+
+.index-heading h2 {
+  margin-top: 20px;
+
+  color: #eeeae1;
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 5vw, 65px);
+  font-weight: 500;
+}
+
+.index-list a {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) 240px 30px;
+  align-items: center;
+  gap: 20px;
+
+  padding: 25px 0;
+
+  border-top: 1px solid var(--color-line-light);
+  overflow: hidden;
+
+  transition:
+    color 0.3s ease,
+    padding-left 0.4s ease;
+}
+
+.index-list a:last-child {
+  border-bottom: 1px solid var(--color-line-light);
+}
+
+.index-list a:hover {
+  padding-left: 12px;
+  color: #c5bca8;
+}
+
+.index-list a::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 1px;
+
+  content: '';
+
+  background: #c5bca8;
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.5s ease;
+}
+
+.index-list a:hover::after {
+  transform: scaleX(1);
+}
+
+.index-list a > span:first-child {
+  color: #858177;
+  font-size: 11px;
+}
+
+.index-list strong {
+  color: #e9e5dc;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.index-list small {
+  color: #858177;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.index-arrow {
+  text-align: right;
+  transition: transform 0.3s ease;
+}
+
+.index-list a:hover .index-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* 09 — CHAPTER SECTIONS */
+
+.chapter {
+  position: relative;
+  isolation: isolate;
+
+  min-height: 620px;
+  padding: 130px var(--section-padding);
+
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 30px;
+
+  overflow: hidden;
+
+  border-top: 1px solid var(--color-line-light);
+  background: #0b0c0b;
+
+  transition: background-color 0.6s ease;
+}
+
+.chapter:hover {
+  background-color: #141613;
+}
+
+.chapter-2,
+.chapter-4,
+.chapter-6 {
+  background: #10110f;
+}
+
+.chapter-number {
+  align-self: start;
+  padding-top: 8px;
+
+  color: #858177;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.chapter-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 680px;
+}
+
+.chapter-content .eyebrow {
+  margin: 0;
+}
+
+.chapter-content h2 {
+  margin: 25px 0;
+
+  color: #eeeae1;
+  font-family: var(--font-serif);
+  font-size: clamp(45px, 6vw, 78px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.chapter-description {
+  max-width: 540px;
+
+  color: #aaa79e;
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+.chapter-index {
+  position: relative;
+  z-index: 0;
+
+  color: rgba(255, 255, 255, 0.045);
+  font-size: clamp(100px, 15vw, 210px);
+  font-weight: 600;
+  line-height: 1;
+  text-align: right;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Chapter facts */
+
+.fact-list {
+  margin-top: 55px;
+  border-top: 1px solid var(--color-line-light);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+
+  padding: 19px 0;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+
+  transition:
+    padding-left 0.4s ease,
+    border-color 0.3s ease;
+}
+
+.fact:hover {
+  padding-left: 14px;
+  border-color: rgba(197, 188, 168, 0.4);
+}
+
+.fact span {
+  color: #b5a98f;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.fact p {
+  margin: 0;
+
+  color: #aaa79e;
+  font-size: 12px;
+  line-height: 1.8;
+
+  transition: color 0.3s ease;
+}
+
+.fact:hover p {
+  color: #e4ddce;
+}
+
+/* 10 — ANATOMY EXPLORER
+   Styles ready for upcoming App.jsx components.
+========================================== */
+
+.anatomy-section {
+  position: relative;
+  padding: 140px var(--section-padding);
+  overflow: hidden;
+  background: #eae6dc;
+  color: var(--color-text-dark);
+}
+
+.anatomy-heading {
+  max-width: 750px;
+  margin-bottom: 65px;
+}
+
+.anatomy-heading .eyebrow {
+  color: #8d8069;
+}
+
+.anatomy-heading h2 {
+  margin: 25px 0;
+
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.anatomy-heading p {
+  max-width: 540px;
+  color: #777267;
+  font-size: 14px;
+  line-height: 2;
+}
+
+.anatomy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  align-items: center;
+  gap: 70px;
+}
+
+.anatomy-visual {
+  position: relative;
+
+  min-height: 460px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(42, 40, 32, 0.12);
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(190, 175, 144, 0.23),
+      transparent 65%
+    ),
+    #f1eee7;
+}
+
+.anatomy-visual img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+.anatomy-info {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.anatomy-info h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 500;
+}
+
+.anatomy-info p {
+  color: #696559;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* Clickable tissue selector */
+
+.anatomy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.anatomy-part {
+  padding: 12px 17px;
+
+  color: #5e594e;
+  background: transparent;
+  border: 1px solid rgba(42, 40, 32, 0.25);
+  border-radius: 2px;
+
+  font-size: 10px;
+  letter-spacing: 1px;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.anatomy-part:hover {
+  color: #fff;
+  background: #8e8067;
+  border-color: #8e8067;
+  transform: translateY(-2px);
+}
+
+.anatomy-part.active,
+.anatomy-part[aria-pressed='true'] {
+  color: #fff;
+  background: #34332d;
+  border-color: #34332d;
+}
+
+/* Anatomy information card */
+
+.anatomy-detail {
+  padding: 28px;
+  border-left: 2px solid #a99776;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.anatomy-detail .detail-label {
+  color: #92836b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.anatomy-detail h3 {
+  margin: 15px 0;
+  font-family: var(--font-serif);
+  font-size: 32px;
+}
+
+.anatomy-detail p {
+  margin: 0;
+  color: #696559;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* 11 — MEDICAL ILLUSTRATIONS */
+
+.medical-illustration {
+  position: relative;
+  padding: 40px;
+
+  background: #f0ede5;
+  border: 1px solid rgba(42, 40, 32, 0.12);
+}
+
+.medical-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.illustration-caption {
+  margin-top: 18px;
+
+  color: #817969;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  line-height: 1.8;
+}
+
+.illustration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.illustration-card {
+  overflow: hidden;
+  background: #eae6dc;
+  color: #292820;
+  transition: transform 0.4s ease;
+}
+
+.illustration-card:hover {
+  transform: translateY(-6px);
+}
+
+.illustration-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #f2efe8;
+}
+
+.illustration-card-content {
+  padding: 22px;
+}
+
+.illustration-card-content span {
+  color: #92836b;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.illustration-card-content h3 {
+  margin: 10px 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.illustration-card-content p {
+  color: #777267;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 12 — FOOTER */
+
+.site-footer {
+  position: relative;
+  min-height: 480px;
+
+  padding: 100px var(--section-padding);
+  overflow: hidden;
+
+  background: #171914;
+}
+
+.site-footer h2 {
+  margin: 35px 0;
+
+  color: #eeeae1;
+  font-family: var(--font-serif);
+  font-size: clamp(60px, 9vw, 120px);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.site-footer > p:not(.eyebrow) {
+  color: #858177;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 40px;
+
+  color: #c5bca8;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  transition: gap 0.3s ease;
+}
+
+.site-footer a:hover {
+  gap: 18px;
+}
+
+/* 13 — FUTURE INTERACTION ELEMENTS */
+
+/* Scroll progress bar */
+
+.scroll-progress {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+
+  background: #aa9878;
+
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Custom cursor — desktop only */
+
+.custom-cursor {
+  position: fixed;
+  z-index: 200;
+
+  top: 0;
+  left: 0;
+
+  width: 12px;
+  height: 12px;
+
+  border: 1px solid #aa9878;
+  border-radius: 50%;
+
+  pointer-events: none;
+  opacity: 0;
+
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-hovering {
+  width: 42px;
+  height: 42px;
+  background: rgba(170, 152, 120, 0.12);
+}
+
+/* Interactive buttons */
+
+.interactive-button {
+  position: relative;
+  overflow: hidden;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px 22px;
+
+  color: #292820;
+  background: #eae6dc;
+  border: 1px solid rgba(42, 40, 32, 0.25);
+
+  font-size: 10px;
+  letter-spacing: 1.5px;
+
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.interactive-button:hover {
+  color: #f0ede5;
+  background: #292820;
+  transform: translateY(-3px);
+}
+
+.interactive-button:active {
+  transform: translateY(0);
+}
+
+/* Chapter active state */
+
+.index-list a.active {
+  color: #c5bca8;
+}
+
+.index-list a.active::after {
+  transform: scaleX(1);
+}
+
+/* 14 — FOCUS AND ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #aa9878;
+  outline-offset: 5px;
+}
+
+@media (hover: none) {
+  .custom-cursor {
+    display: none;
+  }
+
+  .index-list a:hover {
+    padding-left: 0;
+  }
+
+  .fact:hover {
+    padding-left: 0;
+  }
+}
+
+/* 15 — RESPONSIVE: TABLET */
+
+@media (max-width: 900px) {
+  :root {
+    --page-padding: 6%;
+    --section-padding: 7%;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 6vw, 65px);
+    letter-spacing: -2.5px;
+  }
+
+  .hero-title .title-line-second {
+    padding-left: 15px;
+  }
+
+  .tooth-viewer {
+    width: 115%;
+    margin-left: -10%;
+  }
+
+  .hero-footer {
+    left: 6%;
+    right: 6%;
+  }
+
+  .chapter {
+    grid-template-columns: 65px minmax(0, 1fr) 110px;
+    gap: 20px;
+  }
+
+  .anatomy-layout {
+    gap: 35px;
+  }
+
+  .anatomy-visual {
+    min-height: 380px;
+  }
+}
+
+/* 16 — RESPONSIVE: MOBILE */
+
+@media (max-width: 650px) {
+  :root {
+    --page-padding: 7%;
+    --section-padding: 7%;
+  }
+
+  .site-nav {
+    height: 65px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    height: auto;
+    min-height: 1000px;
+    max-height: none;
+
+    padding: 145px 7% 110px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(42px, 10vw, 64px);
+    letter-spacing: -2px;
+  }
+
+  .hero-title .title-line-second {
+    padding-left: 15px;
+  }
+
+  .hero .subtitle {
+    margin-top: 25px;
+    font-size: 13px;
+  }
+
+  .hero-copy::after {
+    margin-top: 30px;
+  }
+
+  .tooth-viewer {
+    width: 115%;
+    height: 440px;
+    min-height: 400px;
+    margin: -5px 0 0 -7%;
+  }
+
+  .model-index {
+    top: 8%;
+    right: 10%;
+  }
+
+  .model-caption {
+    right: 8%;
+    bottom: 7%;
+  }
+
+  .scroll-indicator {
+    left: 7%;
+    bottom: 68px;
+  }
+
+  .hero-footer {
+    left: 7%;
+    right: 7%;
+    bottom: 20px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .hero::after {
+    top: 61%;
+    right: -5%;
+    font-size: 85vw;
+  }
+
+  .intro-section {
+    min-height: auto;
+    padding: 120px 7%;
+  }
+
+  .intro-section h2 {
+    margin: 40px 0;
+    font-size: clamp(43px, 10vw, 70px);
+    letter-spacing: -2px;
+  }
+
+  .intro-text {
+    margin-left: 10%;
+    font-size: 13px;
+  }
+
+  .chapter-index-section {
+    padding: 100px 7%;
+  }
+
+  .index-heading {
+    margin-bottom: 45px;
+  }
+
+  .index-list a {
+    grid-template-columns: 40px minmax(0, 1fr) 25px;
+    gap: 12px;
+    padding: 22px 0;
+  }
+
+  .index-list strong {
+    font-size: 15px;
+  }
+
+  .index-list small {
+    display: none;
+  }
+
+  .chapter {
+    min-height: 560px;
+    padding: 90px 7%;
+
+    grid-template-columns: 45px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .chapter-content h2 {
+    font-size: clamp(38px, 9vw, 58px);
+  }
+
+  .chapter-description {
+    font-size: 13px;
+  }
+
+  .chapter-index {
+    position: absolute;
+    right: 5%;
+    bottom: 10%;
+    font-size: 110px;
+  }
+
+  .fact-list {
+    margin-top: 35px;
+  }
+
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px 0;
+  }
+
+  .fact p {
+    font-size: 12px;
+  }
+
+  .anatomy-section {
+    padding: 100px 7%;
+  }
+
+  .anatomy-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .anatomy-visual {
+    min-height: 320px;
+  }
+
+  .anatomy-info {
+    gap: 18px;
+  }
+
+  .illustration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .medical-illustration {
+    padding: 20px;
+  }
+
+  .site-footer {
+    min-height: 420px;
+    padding: 90px 7%;
+  }
+
+  .site-footer h2 {
+    font-size: clamp(54px, 12vw, 85px);
+  }
+}
+
+/* 17 — RESPONSIVE: SMALL PHONES */
+
+@media (max-width: 380px) {
+  .hero {
+    min-height: 900px;
+    padding-top: 125px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+
+  .hero .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .tooth-viewer {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .scroll-indicator {
+    font-size: 7px;
+  }
+
+  .hero-footer {
+    font-size: 6px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+}
+
+/* 18 — REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
